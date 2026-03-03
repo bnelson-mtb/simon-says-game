@@ -2,6 +2,7 @@
 #define MAINWINDOW_H
 
 #include <QMainWindow>
+#include "model.h"
 
 QT_BEGIN_NAMESPACE
 namespace Ui {
@@ -14,10 +15,17 @@ class MainWindow : public QMainWindow
     Q_OBJECT
 
 public:
-    MainWindow(QWidget *parent = nullptr);
+    MainWindow(QWidget *parent = nullptr, model* simonModel = nullptr);
     ~MainWindow();
+
+private slots:
+    void on_redButton_clicked();
+
+    void on_blueButton_clicked();
 
 private:
     Ui::MainWindow *ui;
+
+    model* simonModel;
 };
 #endif // MAINWINDOW_H
