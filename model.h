@@ -4,19 +4,35 @@
 #include <QObject>
 
 
-class model
+class SimonModel
 {
 
 private:
 
     std::vector<int> moveList;
 
-
     void addMove();
 
 
+signals:
+
+    void flashRed();
+
+    void flashBlue();
+
+    void toggleButtons();
+
+    void gameOver();
+
+    void startGame();
+
 public:
-    model();
+
+    SimonModel();
+
+    void playSequence();
+
+
 };
 
 #endif // MODEL_H

@@ -5,7 +5,7 @@
 int main(int argc, char *argv[])
 {
     QApplication a(argc, argv);
-    model m;
+    SimonModel m;
 
     MainWindow w(nullptr,&m);
     w.show();

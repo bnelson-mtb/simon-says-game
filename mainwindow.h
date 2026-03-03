@@ -15,7 +15,7 @@ class MainWindow : public QMainWindow
     Q_OBJECT
 
 public:
-    MainWindow(QWidget *parent = nullptr, model* simonModel = nullptr);
+    MainWindow(QWidget *parent = nullptr, SimonModel* model = nullptr);
     ~MainWindow();
 
 private slots:
@@ -23,9 +23,13 @@ private slots:
 
     void on_blueButton_clicked();
 
+    void handleRedFlash();
+
+    void handleBlueFlash();
+
+    void on_startButton_clicked();
+
 private:
     Ui::MainWindow *ui;
-
-    model* simonModel;
 };
 #endif // MAINWINDOW_H
