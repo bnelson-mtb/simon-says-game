@@ -5,7 +5,7 @@
 #include <QTimer>
 
 
-class SimonModel
+class SimonModel : public QObject
 {
 
     Q_OBJECT

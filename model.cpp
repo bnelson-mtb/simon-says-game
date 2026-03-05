@@ -15,6 +15,7 @@ void SimonModel::playSequence() {
         if (moveList[i] == 0) {
             emit toggleRed();
             QTimer::singleShot(500, this, [this](){emit toggleRed();});
+
         }
         if (moveList[i] == 1) {
             emit toggleBlue();
