@@ -13,6 +13,7 @@ class SimonModel : public QObject
 private:
 
     std::vector<int> moveList;
+    std::vector<int> playerList;
 
     void addMove();
 
@@ -23,6 +24,10 @@ private:
 public slots:
 
     void playSequence();
+
+    void blueButtonClicked();
+
+    void redButtonClicked();
 
 
 signals:

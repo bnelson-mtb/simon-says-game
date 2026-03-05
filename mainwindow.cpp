@@ -13,8 +13,8 @@ MainWindow::MainWindow(QWidget *parent, SimonModel *model)
     ui->blueButton->setStyleSheet( QString("QPushButton {background-color: rgb(0,0,80);} QPushButton:pressed {background-color: rgb(0,0,255);}"));
 
     //Disables buttons
-    ui->redButton->setEnabled(true);
-    ui->blueButton->setEnabled(true);
+    ui->redButton->setEnabled(false);
+    ui->blueButton->setEnabled(false);
 
     /*
      * First: Pointer to the signaling object
@@ -23,12 +23,16 @@ MainWindow::MainWindow(QWidget *parent, SimonModel *model)
      * Fourth: Reference to the slot we are connecting
      */
 
+    //From model to view
     connect(model, &SimonModel::toggleRed, this, &MainWindow::handleRedToggle);
     connect(model, &SimonModel::toggleBlue, this, &MainWindow::handleBlueToggle);
     connect(model, &SimonModel::toggleButtons, this, &MainWindow::handleToggleButtons);
 
 
+    //Signals from view to model
     connect(this, &MainWindow::startPressed, model, &SimonModel::playSequence);
+    connect(this, &MainWindow::redPressed, model, &SimonModel::redButtonClicked);
+    connect(this, &MainWindow::bluePressed, model, &SimonModel::blueButtonClicked);
 
 
 
@@ -41,18 +45,20 @@ MainWindow::~MainWindow()
 
 void MainWindow::on_redButton_clicked()
 {
-
+    emit redPressed();
 }
 
 
 void MainWindow::on_blueButton_clicked()
 {
-
+    emit bluePressed();
 }
 
 
 void MainWindow::on_startButton_clicked()
 {
+    ui->startButton->setEnabled(false);
+    handleToggleButtons();
     emit startPressed();
 }
 
