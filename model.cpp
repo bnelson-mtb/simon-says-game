@@ -4,38 +4,43 @@
 
 
 SimonModel::SimonModel() {
+
 }
 
 
 
-// void SimonModel::playSequence() {
 
-//     std::cout << "ruh" << std::endl;
 
-//     moveList.push_back(0);
-//     moveList.push_back(1);
-//     moveList.push_back(0);
-//     moveList.push_back(1);
-//     moveList.push_back(1);
-//     moveList.push_back(1);
-//     moveList.push_back(0);
-//     moveList.push_back(1);
+void SimonModel::playSequence() {
 
-//     emit toggleButtons();
+    std::cout << "ruh" << std::endl;
+    moveList.push_back(0);
+    moveList.push_back(1);
+    moveList.push_back(0);
+    moveList.push_back(1);
+    moveList.push_back(1);
+    moveList.push_back(1);
+    moveList.push_back(0);
+    moveList.push_back(1);
 
-//     for (size_t i = 0; i < moveList.size(); i++) {
-//         if (moveList[i] == 0) {
-//             emit toggleRed();
-//             QTimer::singleShot(500, this, [this](){emit toggleRed();});
+    if (currentStep < (int)moveList.size()) {
+        if (moveList[currentStep] == 0) {
+            emit toggleRed();
+            QTimer::singleShot(500, this, [this](){emit toggleRed();});
+        }
+        if (moveList[currentStep] == 1) {
+            emit toggleBlue();
+            QTimer::singleShot(500, this, [this](){emit toggleBlue();});
+        }
 
-//         }
-//         if (moveList[i] == 1) {
-//             emit toggleBlue();
-//             QTimer::singleShot(500, this, [this](){emit toggleBlue();});
-//         }
-//     };
+        currentStep++;
 
-//     emit toggleButtons();
-// }
+        QTimer::singleShot(800, this, &SimonModel::playSequence);
+
+    } else {
+        isDisplaying = false;
+        emit toggleButtons();
+    }
+};
 
 

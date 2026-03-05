@@ -16,6 +16,10 @@ private:
 
     void addMove();
 
+    int currentStep = 0;
+
+    bool isDisplaying; // the model is showing sequence
+
 public slots:
 
     void playSequence();
