@@ -16,9 +16,19 @@ MainWindow::MainWindow(QWidget *parent, SimonModel *model)
     ui->redButton->setEnabled(false);
     ui->blueButton->setEnabled(false);
 
-    connect(model, &SimonModel::flashRed, this, &MainWindow::handleRedFlash);
-    connect(model, &SimonModel::flashBlue, this, &MainWindow::handleBlueFlash);
-    connect(model, &SimonModel::playSequence, this, &MainWindow::on_startButton_clicked);
+    /*
+     * First: Pointer to the signaling object
+     * Second: Reference to the signal we are connecting
+     * Third: Pointer to the receiving object
+     * Fourth: Reference to the slot we are connecting
+     */
+
+    connect(model, &SimonModel::toggleRed, this, &MainWindow::handleRedToggle);
+    connect(model, &SimonModel::toggleBlue, this, &MainWindow::handleBlueToggle);
+
+
+    //connect(this, &MainWindow::startPressed, model, &SimonModel::playSequence);
+
 
 
 }
@@ -39,20 +49,23 @@ void MainWindow::on_blueButton_clicked()
 
 }
 
-void MainWindow::handleRedFlash()
-{
-
-}
-
-
-void MainWindow::handleBlueFlash()
-{
-
-}
-
 
 void MainWindow::on_startButton_clicked()
 {
-    emit playSequence();
+    emit startPressed();
 }
+
+//Slots for model ------------------------
+
+void MainWindow::handleRedToggle()
+{
+
+}
+
+
+void MainWindow::handleBlueToggle()
+{
+
+}
+
 

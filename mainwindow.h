@@ -18,16 +18,27 @@ public:
     MainWindow(QWidget *parent = nullptr, SimonModel* model = nullptr);
     ~MainWindow();
 
+signals:
+
+    void redPressed();
+    void bluePressed();
+    void startPressed();
+
+
 private slots:
+
+    //Slots for UI buttons
     void on_redButton_clicked();
 
     void on_blueButton_clicked();
 
-    void handleRedFlash();
-
-    void handleBlueFlash();
-
     void on_startButton_clicked();
+
+    //Slots for model
+    void handleRedToggle();
+
+    void handleBlueToggle();
+
 
 private:
     Ui::MainWindow *ui;

@@ -2,10 +2,13 @@
 #define MODEL_H
 
 #include <QObject>
+#include <QTimer>
 
 
 class SimonModel
 {
+
+    Q_OBJECT
 
 private:
 
@@ -13,12 +16,18 @@ private:
 
     void addMove();
 
+    QTimer *timer;
+
+public slots:
+
+    void playSequence();
+
 
 signals:
 
-    void flashRed();
+    void toggleRed();
 
-    void flashBlue();
+    void toggleBlue();
 
     void toggleButtons();
 
@@ -30,7 +39,6 @@ public:
 
     SimonModel();
 
-    void playSequence();
 
 
 };

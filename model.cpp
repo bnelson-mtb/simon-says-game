@@ -1,4 +1,6 @@
 #include "model.h"
+#include <QTimer>
+
 
 SimonModel::SimonModel() {
 }
@@ -11,10 +13,14 @@ void SimonModel::playSequence() {
 
     for (size_t i = 0; i < moveList.size(); i++) {
         if (moveList[i] == 0) {
-            emit flashRed();
+            emit toggleRed();
+            QTimer::singleShot(500, this, [this](){emit toggleRed();});
         }
         if (moveList[i] == 1) {
-            emit flashBlue();
+            emit toggleBlue();
         }
     };
 }
+
+
+
