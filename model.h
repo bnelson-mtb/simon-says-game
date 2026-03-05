@@ -16,8 +16,6 @@ private:
 
     void addMove();
 
-    QTimer *timer;
-
 public slots:
 
     void playSequence();

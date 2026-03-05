@@ -1,5 +1,6 @@
 #include "model.h"
 #include <QTimer>
+#include <iostream>
 
 
 SimonModel::SimonModel() {
@@ -7,21 +8,34 @@ SimonModel::SimonModel() {
 
 
 
-void SimonModel::playSequence() {
+// void SimonModel::playSequence() {
 
-    moveList.push_back(0);
+//     std::cout << "ruh" << std::endl;
 
-    for (size_t i = 0; i < moveList.size(); i++) {
-        if (moveList[i] == 0) {
-            emit toggleRed();
-            QTimer::singleShot(500, this, [this](){emit toggleRed();});
+//     moveList.push_back(0);
+//     moveList.push_back(1);
+//     moveList.push_back(0);
+//     moveList.push_back(1);
+//     moveList.push_back(1);
+//     moveList.push_back(1);
+//     moveList.push_back(0);
+//     moveList.push_back(1);
 
-        }
-        if (moveList[i] == 1) {
-            emit toggleBlue();
-        }
-    };
-}
+//     emit toggleButtons();
 
+//     for (size_t i = 0; i < moveList.size(); i++) {
+//         if (moveList[i] == 0) {
+//             emit toggleRed();
+//             QTimer::singleShot(500, this, [this](){emit toggleRed();});
+
+//         }
+//         if (moveList[i] == 1) {
+//             emit toggleBlue();
+//             QTimer::singleShot(500, this, [this](){emit toggleBlue();});
+//         }
+//     };
+
+//     emit toggleButtons();
+// }
 
 

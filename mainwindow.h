@@ -39,8 +39,13 @@ private slots:
 
     void handleBlueToggle();
 
+    void handleToggleButtons();
+
 
 private:
     Ui::MainWindow *ui;
+
+    bool redIsLit = false;
+    bool blueIsLit = false;
 };
 #endif // MAINWINDOW_H
