@@ -41,6 +41,8 @@ private slots:
 
     void handleToggleButtons();
 
+    void handleGameOver();
+
 
 private:
     Ui::MainWindow *ui;

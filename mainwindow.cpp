@@ -1,6 +1,8 @@
 #include "mainwindow.h"
 #include "ui_mainwindow.h"
 #include "model.h"
+#include <QMessageBox>
+#include <iostream>
 
 MainWindow::MainWindow(QWidget *parent, SimonModel *model)
     : QMainWindow(parent)
@@ -27,12 +29,15 @@ MainWindow::MainWindow(QWidget *parent, SimonModel *model)
     connect(model, &SimonModel::toggleRed, this, &MainWindow::handleRedToggle);
     connect(model, &SimonModel::toggleBlue, this, &MainWindow::handleBlueToggle);
     connect(model, &SimonModel::toggleButtons, this, &MainWindow::handleToggleButtons);
+    connect(model, &SimonModel::gameOver, this, &MainWindow::handleGameOver);
+
 
 
     //Signals from view to model
     connect(this, &MainWindow::startPressed, model, &SimonModel::playSequence);
     connect(this, &MainWindow::redPressed, model, &SimonModel::redButtonClicked);
     connect(this, &MainWindow::bluePressed, model, &SimonModel::blueButtonClicked);
+
 
 
 
@@ -98,6 +103,17 @@ void MainWindow::handleToggleButtons()
         ui->blueButton->setEnabled(true);
     }
 }
+
+void MainWindow::handleGameOver(){
+
+    std::cout << "Handle Game Over. "<< std::endl;
+    ui->startButton->setEnabled(true);
+    handleToggleButtons();
+
+    QMessageBox::information(this, "Game Over", "You Try again.");
+}
+
+
 
 
 

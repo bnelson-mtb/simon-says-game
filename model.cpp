@@ -11,9 +11,6 @@ SimonModel::SimonModel() {
      a = rand()%2;
     moveList.push_back(a);
 
-
-
-
 }
 
 
@@ -25,9 +22,6 @@ void SimonModel::playSequence() {
     if(currentStep == 0){
         emit toggleButtons();
     }
-
-
-
 
     if (currentStep < (int)moveList.size()) {
         if (moveList[currentStep] == 0) {
@@ -49,55 +43,109 @@ void SimonModel::playSequence() {
         currentStep = 0;
     }
 }
+
 //1 is blue
 void SimonModel::blueButtonClicked(){
 
-    std::cout << "In Blue Button" << std::endl;
+    //std::cout << "In Blue Button" << std::endl;
 
-    if (currentStep < (int)moveList.size()-1){
+
+
 
        // std::cout << "Current Step Is: " << curentStep <<;
         playerList.push_back(1);
 
-        if(!(moveList[currentStep] == playerList[currentStep])){
-            //You lose pops up.
-            std::cout << "You lose fat ass" << std::endl;
+       std::cout << "moveList: " << moveList[currentStep] << " playerList: " <<playerList[currentStep] << std::endl;
 
+        std::cout << "playerList blue" << std::endl;
+        for (auto e : playerList){
+
+            std::cout << e << ", ";
+
+        }
+        std::cout<< std::endl;
+
+
+        if(!(moveList[currentStep] == playerList[currentStep])){
+
+            moveList.clear();
+            playerList.clear();
+
+
+            int a = rand()%2;
+            moveList.push_back(a);
+            a = rand()%2;
+            moveList.push_back(a);
+
+
+            currentStep = 0;
+            emit gameOver();
 
         } else {
+
             currentStep++;
+
+            if(currentStep >= (int)moveList.size()){
+                currentStep = 0;
+                moveList.push_back(rand()%2);
+                playerList.clear();
+                QTimer::singleShot(800, this, &SimonModel::playSequence);
+            }
+
+
         }
 
-    }else{
-        currentStep = 0;
-        moveList.push_back(rand()%2);
-
-        playSequence();
-    }
 
 
 }
 
 //0 is red
 void SimonModel::redButtonClicked(){
-     std::cout << "In red Button" << std::endl;
+     //std::cout << "In red Button" << std::endl;
 
-    if (currentStep < (int)moveList.size()-1){
+
         playerList.push_back(0);
 
+        std::cout << "moveList: " << moveList[currentStep] << " playerList: " <<playerList[currentStep] << std::endl;
+
+        std::cout << "playerList red" << std::endl;
+        for (auto e : playerList){
+
+            std::cout << e << ", ";
+
+        }
+        std::cout<< std::endl;
+
+
         if(!(moveList[currentStep] == playerList[currentStep])){
-            std::cout << "You lose fat ass" << std::endl;
+
+            moveList.clear();
+            playerList.clear();
+
+
+            int a = rand()%2;
+            moveList.push_back(a);
+            a = rand()%2;
+            moveList.push_back(a);
+
+
+            currentStep = 0;
+            emit gameOver();
 
         } else {
             currentStep++;
+
+            if(currentStep >= (int)moveList.size()){
+                currentStep = 0;
+                moveList.push_back(rand()%2);
+                playerList.clear();
+
+                QTimer::singleShot(800, this, &SimonModel::playSequence);
+
+            }
         }
 
-    } else{
-        currentStep = 0;
-        moveList.push_back(rand()%2);
 
-        playSequence();
-    }
 
 }
 
