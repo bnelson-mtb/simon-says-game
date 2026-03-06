@@ -42,6 +42,8 @@ signals:
 
     void startGame();
 
+    void updateMogress(int prog);
+
 public:
 
     SimonModel();

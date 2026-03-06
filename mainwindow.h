@@ -34,6 +34,9 @@ private slots:
 
     void on_startButton_clicked();
 
+    void updateProgressBar(int prog);
+
+
     //Slots for model
     void handleRedToggle();
 
@@ -42,6 +45,8 @@ private slots:
     void handleToggleButtons();
 
     void handleGameOver();
+
+
 
 
 private:

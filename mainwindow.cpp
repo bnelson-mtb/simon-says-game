@@ -30,6 +30,8 @@ MainWindow::MainWindow(QWidget *parent, SimonModel *model)
     connect(model, &SimonModel::toggleBlue, this, &MainWindow::handleBlueToggle);
     connect(model, &SimonModel::toggleButtons, this, &MainWindow::handleToggleButtons);
     connect(model, &SimonModel::gameOver, this, &MainWindow::handleGameOver);
+    connect(model, &SimonModel::updateMogress, this, &MainWindow::updateProgressBar);
+
 
 
 
@@ -110,10 +112,13 @@ void MainWindow::handleGameOver(){
     ui->startButton->setEnabled(true);
     handleToggleButtons();
 
-    QMessageBox::information(this, "Game Over", "You Try again.");
+    QMessageBox::information(this, "Game Over", "You suck.");
 }
 
 
-
+void MainWindow::updateProgressBar(int prog)
+{
+    ui->progressBar->setValue(prog);
+}
 
 

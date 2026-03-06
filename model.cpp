@@ -79,17 +79,23 @@ void SimonModel::blueButtonClicked(){
 
 
             currentStep = 0;
+            emit updateMogress(0);
             emit gameOver();
 
         } else {
-
             currentStep++;
+
+            int playerMoves = moveList.size();
+            int progress = (int)(((double)currentStep / playerMoves) * 100);
+
+            emit updateMogress(progress);
 
             if(currentStep >= (int)moveList.size()){
                 currentStep = 0;
                 moveList.push_back(rand()%2);
                 playerList.clear();
                 QTimer::singleShot(800, this, &SimonModel::playSequence);
+                QTimer::singleShot(800, this, [this](){emit updateMogress(0);});
             }
 
 
@@ -130,10 +136,17 @@ void SimonModel::redButtonClicked(){
 
 
             currentStep = 0;
+            emit updateMogress(0);
             emit gameOver();
+
 
         } else {
             currentStep++;
+
+            int playerMoves = moveList.size();
+            int progress = (int)(((double)currentStep / playerMoves) * 100);
+
+            emit updateMogress(progress);
 
             if(currentStep >= (int)moveList.size()){
                 currentStep = 0;
@@ -141,6 +154,7 @@ void SimonModel::redButtonClicked(){
                 playerList.clear();
 
                 QTimer::singleShot(800, this, &SimonModel::playSequence);
+                QTimer::singleShot(800, this, [this](){emit updateMogress(0);});
 
             }
         }
