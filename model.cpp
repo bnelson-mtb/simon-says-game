@@ -1,10 +1,12 @@
 #include "model.h"
 #include <QTimer>
 #include <iostream>
-
+#include <ctime>
+#include <cstdlib>
 
 SimonModel::SimonModel() {
-
+    //Sets the seed of random to the time
+    srand(time(nullptr));
 
     int a = rand()%2;
     moveList.push_back(a);
@@ -35,39 +37,35 @@ void SimonModel::playSequence() {
 
         currentStep++;
 
+        int progress = (int)(((double)currentStep / moveList.size()) * 100);
+
+        emit updateMogress(progress);
+
+
         QTimer::singleShot(800, this, &SimonModel::playSequence);
 
     } else {
         isDisplaying = false;
         emit toggleButtons();
         currentStep = 0;
+
+        emit updateMogress(0);
+
     }
 }
 
 //1 is blue
 void SimonModel::blueButtonClicked(){
 
-    //std::cout << "In Blue Button" << std::endl;
 
-
-
-
-       // std::cout << "Current Step Is: " << curentStep <<;
         playerList.push_back(1);
 
-       std::cout << "moveList: " << moveList[currentStep] << " playerList: " <<playerList[currentStep] << std::endl;
 
-        std::cout << "playerList blue" << std::endl;
-        for (auto e : playerList){
-
-            std::cout << e << ", ";
-
-        }
-        std::cout<< std::endl;
 
 
         if(!(moveList[currentStep] == playerList[currentStep])){
 
+            //Game over logic
             moveList.clear();
             playerList.clear();
 
@@ -83,6 +81,7 @@ void SimonModel::blueButtonClicked(){
             emit gameOver();
 
         } else {
+            //Correct button clicked logic
             currentStep++;
 
             int playerMoves = moveList.size();
@@ -91,11 +90,16 @@ void SimonModel::blueButtonClicked(){
             emit updateMogress(progress);
 
             if(currentStep >= (int)moveList.size()){
+                //End of players turn logic
+                emit toggleButtons();
+
                 currentStep = 0;
                 moveList.push_back(rand()%2);
                 playerList.clear();
+                QTimer::singleShot(800, this, [this](){emit toggleButtons();});
                 QTimer::singleShot(800, this, &SimonModel::playSequence);
-                QTimer::singleShot(800, this, [this](){emit updateMogress(0);});
+
+                QTimer::singleShot(600, this, [this](){emit updateMogress(0);});
             }
 
 
@@ -107,23 +111,16 @@ void SimonModel::blueButtonClicked(){
 
 //0 is red
 void SimonModel::redButtonClicked(){
-     //std::cout << "In red Button" << std::endl;
+
 
 
         playerList.push_back(0);
 
-        std::cout << "moveList: " << moveList[currentStep] << " playerList: " <<playerList[currentStep] << std::endl;
 
-        std::cout << "playerList red" << std::endl;
-        for (auto e : playerList){
-
-            std::cout << e << ", ";
-
-        }
-        std::cout<< std::endl;
 
 
         if(!(moveList[currentStep] == playerList[currentStep])){
+            //Game over logic
 
             moveList.clear();
             playerList.clear();
@@ -141,6 +138,7 @@ void SimonModel::redButtonClicked(){
 
 
         } else {
+            //Correct button clicked logic
             currentStep++;
 
             int playerMoves = moveList.size();
@@ -149,12 +147,16 @@ void SimonModel::redButtonClicked(){
             emit updateMogress(progress);
 
             if(currentStep >= (int)moveList.size()){
+                //End of players turn logic
                 currentStep = 0;
                 moveList.push_back(rand()%2);
                 playerList.clear();
 
+                emit toggleButtons();
+                QTimer::singleShot(800, this, [this](){emit toggleButtons();});
+
                 QTimer::singleShot(800, this, &SimonModel::playSequence);
-                QTimer::singleShot(800, this, [this](){emit updateMogress(0);});
+                QTimer::singleShot(600, this, [this](){emit updateMogress(0);});
 
             }
         }
