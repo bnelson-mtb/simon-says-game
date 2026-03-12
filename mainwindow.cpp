@@ -2,7 +2,6 @@
 #include "ui_mainwindow.h"
 #include "model.h"
 #include <QMessageBox>
-#include <iostream>
 #include <QTimer>
 #include <QVideoWidget>
 
