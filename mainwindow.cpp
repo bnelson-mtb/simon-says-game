@@ -3,6 +3,8 @@
 #include "model.h"
 #include <QMessageBox>
 #include <iostream>
+#include <QTimer>
+#include <QVideoWidget>
 
 MainWindow::MainWindow(QWidget *parent, SimonModel *model)
     : QMainWindow(parent)
@@ -17,6 +19,18 @@ MainWindow::MainWindow(QWidget *parent, SimonModel *model)
     //Disables buttons
     ui->redButton->setEnabled(false);
     ui->blueButton->setEnabled(false);
+
+    //Loads
+    videoPlayer = new QMediaPlayer(this);
+    audioOutput = new QAudioOutput(this);
+
+
+    videoPlayer->setVideoOutput(ui->videoWidget);
+    videoPlayer->setAudioOutput(audioOutput);
+
+    videoPlayer->setSource(QUrl("qrc:/YouLoseVideo.mp4"));
+    ui->videoWidget->hide();
+
 
     /*
      * First: Pointer to the signaling object
@@ -108,11 +122,21 @@ void MainWindow::handleToggleButtons()
 
 void MainWindow::handleGameOver(){
 
-    std::cout << "Handle Game Over. "<< std::endl;
+    ui->videoWidget->show();
+
+    videoPlayer->play();
+
+    //Single shot waits, then uses a lambada to hide the video once it is done, and display game over message
+    QTimer::singleShot(8000, this, [this](){ui->videoWidget->hide();
+    QMessageBox::information(this, "Game Over", "Game Over");
     ui->startButton->setEnabled(true);
     handleToggleButtons();
+    });
 
-    QMessageBox::information(this, "Game Over", "You suck.");
+
+
+
+    //QMessageBox::information(this, "Game Over", "You suck.");
 }
 
 

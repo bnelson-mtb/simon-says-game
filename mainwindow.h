@@ -3,6 +3,15 @@
 
 #include <QMainWindow>
 #include "model.h"
+#include <QMediaPlayer>
+#include <QAudioOutput>
+
+/*
+ * By Parker Hollingsed, and Brady Nelson
+ * 03-12-2026
+ *
+ * MainWindow inherits QMainWindow and handles all UI Elements
+ */
 
 QT_BEGIN_NAMESPACE
 namespace Ui {
@@ -20,6 +29,9 @@ public:
 
 signals:
 
+
+
+    //Signals emitted from MainWindow for the Model to recieve
     void redPressed();
     void bluePressed();
     void startPressed();
@@ -27,23 +39,29 @@ signals:
 
 private slots:
 
-    //Slots for UI buttons
+    //Slot for the UI Red Button
     void on_redButton_clicked();
 
+    //Slot for the UI Blue Button
     void on_blueButton_clicked();
 
+    //Slot for the UI Start Button
     void on_startButton_clicked();
 
+    //Slot for the Model to update progress bar
     void updateProgressBar(int prog);
 
 
-    //Slots for model
+    //Slot for the Model to toggle red button color
     void handleRedToggle();
 
+    //Slot for Model to toggle blue button color
     void handleBlueToggle();
 
+    //Slot to toggle the Enabled state of red and blue buttons
     void handleToggleButtons();
 
+    //Slot for model that runs when model emits gameOver
     void handleGameOver();
 
 
@@ -51,6 +69,9 @@ private slots:
 
 private:
     Ui::MainWindow *ui;
+
+    QMediaPlayer *videoPlayer;
+    QAudioOutput *audioOutput;
 
     bool redIsLit = false;
     bool blueIsLit = false;
